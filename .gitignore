@@ -4,6 +4,10 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+# Runtime application logs must never be committed.
+logs/
+*.log
+
 ### STS ###
 .apt_generated
 .classpath
