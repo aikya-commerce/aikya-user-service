@@ -1,5 +1,4 @@
 package com.aikya.userservice.config;
-import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
@@ -13,9 +12,10 @@ import org.springframework.security.oauth2.jwt.*;
 @Configuration
 public class JwtConfig {
  @Bean SecretKey jwtSecretKey(@Value("${aikya.security.jwt.secret}") String configuredSecret){
-  byte[] bytes;
-  try{bytes=Base64.getDecoder().decode(configuredSecret);}catch(IllegalArgumentException ex){bytes=configuredSecret.getBytes(StandardCharsets.UTF_8);}
-  if(bytes.length<32)throw new IllegalStateException("JWT secret must contain at least 32 bytes (256 bits) for HS256");
+  final byte[] bytes;
+  try{bytes=Base64.getDecoder().decode(configuredSecret);}
+  catch(IllegalArgumentException ex){throw new IllegalStateException("JWT_SECRET must be Base64-encoded random bytes",ex);}
+  if(bytes.length<32)throw new IllegalStateException("JWT_SECRET must decode to at least 32 bytes (256 bits) for HS256");
   return new SecretKeySpec(bytes,"HmacSHA256");
  }
  @Bean JwtEncoder jwtEncoder(SecretKey key){return new NimbusJwtEncoder(new ImmutableSecret<SecurityContext>(key));}
