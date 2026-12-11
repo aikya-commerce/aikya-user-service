@@ -8,14 +8,14 @@ AIKYA identity service responsible for user registration, authentication, token 
 - Spring Boot 4.2.0
 - Spring MVC and Spring Security
 - Spring Security OAuth2 Resource Server support for JWT
-- Spring Data JPA with PostgreSQL
+- Spring Data JPA with MySQL
 - Spring Data Redis for refresh-token/session lifecycle
 - Spring Cloud Netflix Eureka client
 - Actuator health endpoints
 
 ## Local dependencies
 
-- PostgreSQL database: `aikya_users`
+- MySQL database: `aikya_users`
 - Redis: `localhost:6379`
 - Eureka Server: `localhost:8761`
 
@@ -36,7 +36,7 @@ These endpoints are planned contracts; they are not implemented in the initial s
 
 ## Security design
 
-Passwords will be stored using BCrypt. Access tokens will be short-lived JWTs. Refresh tokens will be opaque, high-entropy values and stored only as hashes in Redis, with rotation on refresh. PostgreSQL remains the source of truth for users and roles; Redis stores session and refresh-token lifecycle state.
+Passwords will be stored using BCrypt. Access tokens will be short-lived JWTs. Refresh tokens will be opaque, high-entropy values and stored only as hashes in Redis, with rotation on refresh. MySQL remains the source of truth for users and roles; Redis stores session and refresh-token lifecycle state.
 
 The API Gateway will validate JWT signatures and claims for routed requests. Each business service must still enforce its own authorization boundary; gateway checks alone are not sufficient.
 
