@@ -1,8 +1,10 @@
 package com.aikya.userservice.module.authentication.service;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
 import com.aikya.userservice.entity.User;
 import com.aikya.userservice.exception.InvalidCredentialsException;
+import com.aikya.userservice.exception.InvalidRequestException;
 import com.aikya.userservice.module.authentication.dto.LoginRequest;
 import com.aikya.userservice.module.token.dto.TokenResponse;
 import com.aikya.userservice.module.token.service.JwtService;
@@ -20,6 +22,8 @@ public class AuthenticationService {
  public AuthenticationService(AuthenticationManager manager,UserRepository users,JwtService jwt){this.manager=manager;this.users=users;this.jwt=jwt;}
  @Transactional(readOnly=true)
  public TokenResponse login(LoginRequest request){
+  if(request.password().getBytes(StandardCharsets.UTF_8).length>72)
+   throw new InvalidRequestException("Password must not exceed 72 UTF-8 bytes");
   String email=request.email().trim().toLowerCase(Locale.ROOT);
   try{manager.authenticate(UsernamePasswordAuthenticationToken.unauthenticated(email,request.password()));}
   catch(AuthenticationException ex){log.warn("Authentication failed");throw new InvalidCredentialsException();}
