@@ -8,6 +8,7 @@ import com.aikya.userservice.entity.Role;
 import com.aikya.userservice.entity.RoleName;
 import com.aikya.userservice.entity.User;
 import com.aikya.userservice.exception.DuplicateResourceException;
+import com.aikya.userservice.exception.InvalidRequestException;
 import com.aikya.userservice.module.registration.dto.RegisterRequest;
 import com.aikya.userservice.module.registration.dto.RegisterResponse;
 import com.aikya.userservice.repository.RoleRepository;
@@ -30,7 +31,7 @@ public class RegistrationService {
  public RegisterResponse register(RegisterRequest request){
   String email=request.email().trim().toLowerCase(Locale.ROOT);
   if(request.password().getBytes(StandardCharsets.UTF_8).length>72)
-   throw new IllegalArgumentException("Password must not exceed 72 UTF-8 bytes");
+   throw new InvalidRequestException("Password must not exceed 72 UTF-8 bytes");
   if(users.existsByEmail(email)) throw new DuplicateResourceException("An account with this email already exists");
   Role customer=roles.findByName(RoleName.CUSTOMER).orElseThrow(()->new IllegalStateException("Required CUSTOMER role is missing; verify Flyway role seed data"));
   User user=new User(email,encoder.encode(request.password()));
