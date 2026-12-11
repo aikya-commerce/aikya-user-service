@@ -3,10 +3,6 @@ package com.aikya.userservice.entity;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.UUID;
-
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,17 +16,13 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 
-import org.hibernate.annotations.UuidGenerator;
-
 @Entity
 @Table(name = "users")
 public class User {
 
     @Id
-    @UuidGenerator
-    @JdbcTypeCode(SqlTypes.CHAR)
-    @Column(name = "id", nullable = false, updatable = false, length = 36)
-    private UUID id;
+    @Column(name = "id", nullable = false, updatable = false)
+    private Long id;
 
     @Column(name = "email", nullable = false, unique = true, length = 320)
     private String email;
@@ -77,8 +69,12 @@ public class User {
         this.updatedAt = LocalDateTime.now();
     }
 
-    public UUID getId() {
+    public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getEmail() {
